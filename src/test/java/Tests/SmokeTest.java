@@ -1,28 +1,18 @@
 package Tests;
 
-import org.openqa.selenium.WebDriver;
-import org.openqa.selenium.chrome.ChromeDriver;
+import base.BaseTest;
 import org.testng.Assert;
 import org.testng.annotations.Test;
 
-public class SmokeTest {
+public class SmokeTest extends BaseTest {
 
     @Test
     public void paraBankHomePageOpens(){
 
-        WebDriver driver = new ChromeDriver();
 
-        try {
             driver.get("https://parabank.parasoft.com/parabank/index.htm");
-            Assert.assertTrue(driver.getTitle().contains("ParaBank"));
-        }
-        catch(Exception e){
-                System.out.println(e);
-            }
-
-        finally {
-            driver.quit();
-        }
+        String title = driver.getTitle();
+        Assert.assertTrue(title != null && title.contains("ParaBank"), "Unexpected page title: " + title);
     }
 
 
