@@ -6,7 +6,7 @@ pipeline {
     }
 
     stages {
-        stage('Run Selenium Tests') {
+        stage('Run Selenium tests') {
             steps {
                 sh 'mvn clean test'
             }
