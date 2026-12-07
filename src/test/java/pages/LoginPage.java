@@ -12,7 +12,6 @@ public class LoginPage {
         private final By loginButton = By.cssSelector("input[value='Log In']");
         private final By errorMessage = By.cssSelector("#rightPanel .error");
 
-        private final By forgotLoginInfo = By.linkText("Forgot Login Info");
         private final By register = By.linkText("Register");
 
         public LoginPage(WebDriver driver) {
@@ -33,12 +32,10 @@ public class LoginPage {
             return driver.findElement(errorMessage).getText();
         }
 
-        public void forgotLoginLink(){
             driver.findElement(forgotLoginInfo).click();
 
         }
         public void registerLink(){
-
             driver.findElement(register).click();
         }
 }
