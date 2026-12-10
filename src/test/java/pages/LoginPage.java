@@ -1,9 +1,10 @@
 package pages;
 
+import base.BaseTest;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
 
-public class LoginPage {
+public class LoginPage extends BaseTest {
 
         private final WebDriver driver;
 
@@ -13,8 +14,10 @@ public class LoginPage {
         private final By errorMessage = By.cssSelector("#rightPanel .error");
 
         private final By register = By.linkText("Register");
+        private final By forgotLoginInfo = By.linkText("Forgot login info?");
 
-        public LoginPage(WebDriver driver) {
+
+    public LoginPage(WebDriver driver) {
             this.driver = driver;
         }
 
@@ -32,10 +35,12 @@ public class LoginPage {
             return driver.findElement(errorMessage).getText();
         }
 
-            driver.findElement(forgotLoginInfo).click();
+    public void registerLink(){
+        driver.findElement(register).click();
+    }
 
-        }
-        public void registerLink(){
-            driver.findElement(register).click();
-        }
+    public void forgotLoginInfoLink(){
+        driver.findElement(forgotLoginInfo).click();
+    }
+
 }

@@ -37,8 +37,10 @@ public class LoginTest extends BaseTest {
         public void forgotLogin(){
             LoginPage loginPage = new LoginPage(driver);
             loginPage.open();
+            loginPage.forgotLoginInfoLink();
 
-            boolean onCustomerLookup = new WebDriverWait(driver,Duration.ofSeconds(10))
+
+            boolean onCustomerLookup = new WebDriverWait(driver, Duration.ofSeconds(10))
                     .until(ExpectedConditions.titleContains("Customer Lookup"));
 
             Assert.assertTrue(onCustomerLookup, "Customer LookUp page did not load");
