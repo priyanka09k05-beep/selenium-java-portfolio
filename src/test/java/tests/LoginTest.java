@@ -45,7 +45,6 @@ public class LoginTest extends BaseTest {
 
             Assert.assertTrue(onCustomerLookup, "Customer LookUp page did not load");
 
-
         }
 
         @Test

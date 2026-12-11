@@ -4,7 +4,7 @@ import base.BaseTest;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
 
-public class LoginPage extends BaseTest {
+public class LoginPage {
 
         private final WebDriver driver;
 
