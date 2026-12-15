@@ -7,13 +7,14 @@ import org.testng.Assert;
 import org.testng.annotations.Test;
 import pages.AccountsOverviewPage;
 import pages.LoginPage;
+import pages.TransferFundPage;
 
 import java.time.Duration;
 
 public class TransferFundTest extends BaseTest {
 
     @Test
-    public void TransferFund(){
+    public void transferFundsLinkOpensTransferPage(){
 
         LoginPage pg = new LoginPage(driver);
         pg.open();
@@ -29,23 +30,19 @@ public class TransferFundTest extends BaseTest {
     }
 
     @Test
-    public void TransferFundBetweenAccounts(){
+    public void transferBetweenAccountsShowsConfirmation(){
 
         LoginPage pg = new LoginPage(driver);
         pg.open();
         pg.login("john","demo");
 
+        new AccountsOverviewPage(driver).transferFundsLink();
+
+        TransferFundPage transferPage = new TransferFundPage(driver);
+        transferPage.transferFundAmount("100", 0, 1);
+
+        Assert.assertTrue(transferPage.isTransferComplete(), "Transfer Complete message not shown");
 
 
-        AccountsOverviewPage AccPg = new AccountsOverviewPage(driver);
-        AccPg.transferFundsLink();
-
-
-       String rsult = AccPg.transferFundAmount("100","12456","12678");
-
-        Boolean wait = new WebDriverWait(driver,Duration.ofSeconds(10))
-                .until(ExpectedConditions.titleContains(rsult));
-
-        Assert.assertTrue(wait, "Transfer Not completed");
     }
 }
