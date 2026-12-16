@@ -9,6 +9,7 @@ public class AccountsOverviewPage {
 
     private final By transferFunds = By.linkText("Transfer Funds");
     private final By openNewAccount = By.linkText("Open New Account");
+    private final By billPay = By.linkText("Bill Pay");
 
     public AccountsOverviewPage(WebDriver driver){
 
@@ -27,5 +28,8 @@ public class AccountsOverviewPage {
         driver.findElement(openNewAccount).click();
     }
 
+    public void  BillPayLink(){
 
+        driver.findElement(billPay).click();
+    }
 }
