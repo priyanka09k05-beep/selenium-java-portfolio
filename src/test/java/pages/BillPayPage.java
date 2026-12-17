@@ -32,6 +32,10 @@ public class BillPayPage {
     private final By fromAccount = By.name("fromAccountId");
     private final By sendPayment = By.cssSelector("input[value='Send Payment']");
     private final By result = By.cssSelector("#billpayResult h1");
+    private final By errorAccount = By.id("validationModel-account-invalid");
+    private final By errorVerifyAccount = By.id("validationModel-verifyAccount-mismatch");
+    private final By errorAmount = By.id("validationModel-amount-invalid");
+
 
     public void payBill(String pName, String pAddress,String pCity, String pstate,String pZipcode,
                         String pPhnNum,String pAccount, String pVerifyAcc,String pAmount, int pFromAcc){
@@ -62,6 +66,22 @@ public class BillPayPage {
         return wait.until(ExpectedConditions.textToBePresentInElementLocated(result,"Bill Payment Complete"));
 
 
+    }
+
+    public String isAccountAccurate(){
+
+        return wait.until(ExpectedConditions.visibilityOfElementLocated(errorAccount)).getText();
+    }
+
+
+    public String isVerifyAccountAccurate(){
+
+        return wait.until(ExpectedConditions.visibilityOfElementLocated(errorVerifyAccount)).getText();
+    }
+
+    public String isAmountAccurate(){
+
+        return wait.until(ExpectedConditions.visibilityOfElementLocated(errorAmount)).getText();
     }
 
 }
