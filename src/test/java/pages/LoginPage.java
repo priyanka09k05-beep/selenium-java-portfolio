@@ -2,6 +2,10 @@ package pages;
 
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.support.ui.ExpectedConditions;
+import org.openqa.selenium.support.ui.WebDriverWait;
+
+import java.time.Duration;
 
 public class LoginPage {
 
@@ -30,10 +34,15 @@ public class LoginPage {
             driver.findElement(loginButton).click();
         }
 
-        public String getErrorMessage() {
-            return driver.findElement(errorMessage).getText();
-        }
+      //  public String getErrorMessage() {
+//            return driver.findElement(errorMessage).getText();
+//        }
 
+    public String getErrorMessage() {
+        return new WebDriverWait(driver, Duration.ofSeconds(10))
+                .until(ExpectedConditions.visibilityOfElementLocated(errorMessage))
+                .getText();
+    }
     public void registerLink(){
         driver.findElement(register).click();
     }

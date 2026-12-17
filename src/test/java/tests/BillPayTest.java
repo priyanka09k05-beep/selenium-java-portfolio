@@ -38,7 +38,7 @@ public class BillPayTest extends BaseTest {
     }
 
     @Test
-    public void ErrorAccountNumber(){
+    public void invalidAccountNumberShowsError(){
         LoginPage pg = new LoginPage(driver);
         pg.open();
         pg.login("john","demo");
@@ -49,13 +49,13 @@ public class BillPayTest extends BaseTest {
                 "M5B 1K5", "416-542-8000", "abc", "55501","120.50",0);
 
 
-        Assert.assertEquals(billPay.isAccountAccurate(),"Please enter a valid number.");
+        Assert.assertEquals(billPay.getAccountAccurate(),"Please enter a valid number.");
 
 
     }
 
     @Test
-    public void ErrorAccountVerify(){
+    public void mismatchedAccountNumbersShowError(){
 
         LoginPage pg = new LoginPage(driver);
         pg.open();
@@ -67,12 +67,12 @@ public class BillPayTest extends BaseTest {
                 "M5B 1K5", "416-542-8000", "55501", "501","120.50",0);
 
 
-        Assert.assertEquals(billPay.isVerifyAccountAccurate(),"The account numbers do not match.");
+        Assert.assertEquals(billPay.getVerifyAccountAccurate(),"The account numbers do not match.");
 
     }
 
     @Test
-    public void ErrorAmount(){
+    public void invalidAmountShowsError(){
 
         LoginPage pg = new LoginPage(driver);
         pg.open();
@@ -84,7 +84,7 @@ public class BillPayTest extends BaseTest {
                 "M5B 1K5", "416-542-8000", "55501", "501","rfo",0);
 
 
-        Assert.assertEquals(billPay.isAmountAccurate(),"Please enter a valid amount.");
+        Assert.assertEquals(billPay.getAmountAccurate(),"Please enter a valid amount.");
 
     }
 }

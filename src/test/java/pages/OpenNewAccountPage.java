@@ -29,6 +29,9 @@ public class OpenNewAccountPage {
 
     public void OpenNewAccount(int acctype, int accNumber){
 
+        wait.until(ExpectedConditions.numberOfElementsToBeMoreThan(
+                By.cssSelector("#fromAccountId option"), 0));
+
        new Select(driver.findElement(accountType)).selectByIndex(acctype);
 
         new Select(driver.findElement(existingAccount)).selectByIndex(accNumber);

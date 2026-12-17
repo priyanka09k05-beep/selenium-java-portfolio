@@ -19,7 +19,7 @@ public class OpenNewAccountTest  extends BaseTest {
         new AccountsOverviewPage(driver).openNewAccountLink();
 
         OpenNewAccountPage openNewAccPg = new OpenNewAccountPage(driver);
-        openNewAccPg.OpenNewAccount(0,4);
+        openNewAccPg.OpenNewAccount(0,0);
 
         Assert.assertTrue(openNewAccPg.isCompleted(), "Transfer Complete message not shown");
 

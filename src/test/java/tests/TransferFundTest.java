@@ -39,7 +39,7 @@ public class TransferFundTest extends BaseTest {
         new AccountsOverviewPage(driver).transferFundsLink();
 
         TransferFundPage transferPage = new TransferFundPage(driver);
-        transferPage.transferFundAmount("100", 4, 7);
+        transferPage.transferFundAmount("100", 1, 0);
 
         Assert.assertTrue(transferPage.isTransferComplete(), "Transfer Complete message not shown");
 

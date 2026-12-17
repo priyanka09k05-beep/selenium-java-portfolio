@@ -1,7 +1,9 @@
 package pages;
 
 import org.openqa.selenium.By;
+import org.openqa.selenium.StaleElementReferenceException;
 import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.Select;
 import org.openqa.selenium.support.ui.WebDriverWait;
@@ -68,20 +70,27 @@ public class BillPayPage {
 
     }
 
-    public String isAccountAccurate(){
+    private String waitForVisibleText(By locator) {
+        return wait.ignoring(StaleElementReferenceException.class)
+                .until(d -> {
+                    WebElement element = d.findElement(locator);
+                    return element.isDisplayed() ? element.getText() : null;
+                });
+    }
+    public String getAccountAccurate(){
 
-        return wait.until(ExpectedConditions.visibilityOfElementLocated(errorAccount)).getText();
+        return waitForVisibleText(errorAccount);
     }
 
 
-    public String isVerifyAccountAccurate(){
+    public String getVerifyAccountAccurate(){
 
-        return wait.until(ExpectedConditions.visibilityOfElementLocated(errorVerifyAccount)).getText();
+        return waitForVisibleText(errorVerifyAccount);
     }
 
-    public String isAmountAccurate(){
+    public String getAmountAccurate(){
 
-        return wait.until(ExpectedConditions.visibilityOfElementLocated(errorAmount)).getText();
+        return waitForVisibleText(errorAmount);
     }
 
 }
