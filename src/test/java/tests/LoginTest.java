@@ -5,6 +5,7 @@ import base.BaseTest;
 import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.WebDriverWait;
 import org.testng.Assert;
+import org.testng.annotations.DataProvider;
 import org.testng.annotations.Test;
 import pages.LoginPage;
 
@@ -12,11 +13,21 @@ import java.time.Duration;
 
 public class LoginTest extends BaseTest {
 
-        @Test
-        public void validLoginShowsAccountsOverview() {
+    @DataProvider(name ="logindata")
+    public Object[][] logindata(){
+
+        return new Object[][]{
+                {"john","demo"},
+                {"abc","123"},
+                {"demo","john"}
+        };
+    }
+
+        @Test(dataProvider = "logindata")
+        public void validLoginShowsAccountsOverview(String username, String password) {
             LoginPage loginPage = new LoginPage(driver);
             loginPage.open();
-            loginPage.login("john", "demo");
+            loginPage.login( username, password);
 
             boolean onAccountsPage = new WebDriverWait(driver, Duration.ofSeconds(10))
                     .until(ExpectedConditions.titleContains("Accounts Overview"));
