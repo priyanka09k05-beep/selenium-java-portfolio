@@ -18,7 +18,7 @@ public class TransferFundTest extends BaseTest {
 
         LoginPage pg = new LoginPage(driver);
         pg.open();
-        pg.login("john","demo");
+        pg.login(username, password);
 
         AccountsOverviewPage AccPg = new AccountsOverviewPage(driver);
         AccPg.transferFundsLink();
@@ -34,7 +34,7 @@ public class TransferFundTest extends BaseTest {
 
         LoginPage pg = new LoginPage(driver);
         pg.open();
-        pg.login("john","demo");
+        pg.login(username, password);
 
         new AccountsOverviewPage(driver).transferFundsLink();
 

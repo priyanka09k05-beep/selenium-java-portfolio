@@ -15,7 +15,7 @@ public class OpenNewAccountTest  extends BaseTest {
 
         LoginPage pg = new LoginPage(driver);
         pg.open();
-        pg.login("john","demo");
+        pg.login(username, password);
         new AccountsOverviewPage(driver).openNewAccountLink();
 
         OpenNewAccountPage openNewAccPg = new OpenNewAccountPage(driver);

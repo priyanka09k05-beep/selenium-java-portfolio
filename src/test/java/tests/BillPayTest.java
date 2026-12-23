@@ -27,7 +27,7 @@ public class BillPayTest extends BaseTest {
                                          String zip, String phone, String account,String vAccount, String amount) {
         LoginPage pg = new LoginPage(driver);
         pg.open();
-        pg.login("john","demo");
+        pg.login(username, password);
         new AccountsOverviewPage(driver).BillPayLink();
 
         BillPayPage billPay = new BillPayPage(driver);
@@ -41,7 +41,7 @@ public class BillPayTest extends BaseTest {
     public void invalidAccountNumberShowsError(){
         LoginPage pg = new LoginPage(driver);
         pg.open();
-        pg.login("john","demo");
+        pg.login(username, password);
         new AccountsOverviewPage(driver).BillPayLink();
 
         BillPayPage billPay = new BillPayPage(driver);
@@ -59,7 +59,7 @@ public class BillPayTest extends BaseTest {
 
         LoginPage pg = new LoginPage(driver);
         pg.open();
-        pg.login("john","demo");
+        pg.login(username, password);
         new AccountsOverviewPage(driver).BillPayLink();
 
         BillPayPage billPay = new BillPayPage(driver);
@@ -76,7 +76,7 @@ public class BillPayTest extends BaseTest {
 
         LoginPage pg = new LoginPage(driver);
         pg.open();
-        pg.login("john","demo");
+        pg.login(username, password);
         new AccountsOverviewPage(driver).BillPayLink();
 
         BillPayPage billPay = new BillPayPage(driver);

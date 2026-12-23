@@ -13,27 +13,16 @@ import java.time.Duration;
 
 public class LoginTest extends BaseTest {
 
-    @DataProvider(name ="logindata")
-    public Object[][] logindata(){
+    @Test
+    public void validLoginShowsAccountsOverview() {
+        LoginPage loginPage = new LoginPage(driver);
+        loginPage.open();
+        loginPage.login(username, password);
 
-        return new Object[][]{
-                {"john","demo"},
-                {"abc","123"},
-                {"demo","john"}
-        };
+        boolean onAccountsPage = new WebDriverWait(driver, Duration.ofSeconds(10))
+                .until(ExpectedConditions.titleContains("Accounts Overview"));
+        Assert.assertTrue(onAccountsPage, "Accounts Overview page did not load after login");
     }
-
-        @Test(dataProvider = "logindata")
-        public void validLoginShowsAccountsOverview(String username, String password) {
-            LoginPage loginPage = new LoginPage(driver);
-            loginPage.open();
-            loginPage.login(username, password);
-
-//            boolean onAccountsPage = new WebDriverWait(driver, Duration.ofSeconds(10))
-//                    .until(ExpectedConditions.visibilityOfElementLocated()
-            Assert.assertEquals(loginPage.getErrorMessage(), "Accounts Overview page did not load after login");
-        }
-
         @Test
         public void invalidLoginShowsError() {
             LoginPage loginPage = new LoginPage(driver);
