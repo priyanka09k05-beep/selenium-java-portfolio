@@ -1,8 +1,11 @@
 package base;
 
+import org.openqa.selenium.OutputType;
+import org.openqa.selenium.TakesScreenshot;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.chrome.ChromeDriver;
 import org.openqa.selenium.devtools.v151.media.model.Timestamp;
+import org.testng.ITestResult;
 import org.testng.annotations.AfterMethod;
 import org.testng.annotations.BeforeMethod;
 import org.testng.annotations.BeforeSuite;
@@ -10,6 +13,11 @@ import pages.AccountsOverviewPage;
 import pages.LoginPage;
 import pages.OpenNewAccountPage;
 import pages.RegisterPage;
+
+import java.io.File;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.nio.file.Paths;
 
 public class BaseTest {
 
@@ -67,9 +75,33 @@ public class BaseTest {
     }
 
     @AfterMethod(alwaysRun = true)
-    public void tearDown() {
-        if (driver != null) {
-            driver.quit();
+    public void tearDown(ITestResult result) {
+
+       if (driver!=null){
+           if(result.getStatus()==ITestResult.FAILURE){
+               takeScreenShot(result.getName());
+
+           }
+           driver.quit();
+       }
+    }
+
+    private void takeScreenShot(String testName) {
+
+        try {
+            File screenShot = ((TakesScreenshot)driver).getScreenshotAs(OutputType.FILE);
+            Path destination = Paths.get("target","screenshot",testName + "-" + System.currentTimeMillis(),".png");
+
+            Files.createDirectories(destination.getParent());
+            Files.copy(screenShot.toPath(),destination);
+            System.out.println("ScreenShot Saved"+ destination.toAbsolutePath());
+
         }
+        catch(Exception e){
+
+
+            System.out.println("Could not save screenshot"+e.getMessage());
+        }
+
     }
 }
