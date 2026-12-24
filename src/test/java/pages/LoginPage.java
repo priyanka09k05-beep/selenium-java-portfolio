@@ -1,5 +1,6 @@
 package pages;
 
+import base.Config;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.support.ui.ExpectedConditions;
@@ -25,7 +26,7 @@ public class LoginPage {
         }
 
         public void open() {
-            driver.get("https://parabank.parasoft.com/parabank/index.htm");
+            driver.get(Config.get("baseUrl"));
         }
 
         public void login(String username, String password) {

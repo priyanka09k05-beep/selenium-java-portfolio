@@ -30,7 +30,7 @@ public class LoginTest extends BaseTest {
             loginPage.login("wrongUser", "wrongPassword");
 
             Assert.assertEquals(loginPage.getErrorMessage(),
-                    "Wrong text on purpose");
+                    "The username and password could not be verified.");
         }
 
         @Test
