@@ -4,6 +4,7 @@ import org.openqa.selenium.OutputType;
 import org.openqa.selenium.TakesScreenshot;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.chrome.ChromeDriver;
+import org.openqa.selenium.chrome.ChromeOptions;
 import org.openqa.selenium.devtools.v151.media.model.Timestamp;
 import org.testng.ITestResult;
 import org.testng.annotations.AfterMethod;
@@ -31,7 +32,7 @@ public class BaseTest {
     public void createTestUser(){
 
         username = "user"+System.currentTimeMillis();
-       WebDriver setupDriver = new ChromeDriver();
+       WebDriver setupDriver = createDriver();
         try{
             // 1. Register a brand-new user (ParaBank logs them in automatically)
             LoginPage loginPage = new LoginPage(setupDriver);
@@ -68,9 +69,19 @@ public class BaseTest {
 
     }
 
+    protected static WebDriver createDriver() {
+        String headless = System.getProperty("headless", Config.get("headless"));
+
+        ChromeOptions options = new ChromeOptions();
+        if (Boolean.parseBoolean(headless)) {
+            options.addArguments("--headless=new", "--window-size=1920,1080");
+        }
+        return new ChromeDriver(options);
+    }
+
     @BeforeMethod
     public void setUp() {
-        driver = new ChromeDriver();
+        driver = createDriver();
         driver.manage().window().maximize();
     }
 

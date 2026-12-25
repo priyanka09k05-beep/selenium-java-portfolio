@@ -8,8 +8,8 @@ pipeline {
     stages {
         stage('Run Selenium tests') {
             steps {
-                sh 'mvn clean test'
-            }
+                sh 'mvn clean test -Dheadless=true'
+                            }
         }
     }
 
