@@ -5,7 +5,8 @@ pipeline {
         maven 'Maven3'
     }
     triggers {
-        pollSCM('0 17 * * *')
+        cron('0 10 * * 1-5')
+        pollSCM('H/5 * * * *')
     }
     stages {
         stage('Run Selenium tests') {
